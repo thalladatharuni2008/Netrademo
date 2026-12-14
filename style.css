@@ -1,8 +1,22 @@
+/* ================= PART 2: GLOBAL RESET ================= */
+
 * {
     box-sizing: border-box;
     margin: 0;
     padding: 0;
 }
+
+/* Smooth navigation scrolling */
+
+html {
+    scroll-behavior: smooth;
+}
+
+button, input, select {
+    font-family: inherit;
+}
+
+/* Base page theme */
 
 body {
     background: #08111f;
@@ -10,6 +24,9 @@ body {
     font-family: Arial, Helvetica, sans-serif;
     min-height: 100vh;
 }
+
+
+/* ================= PART 2: HEADER STYLING ================= */
 
 .topbar {
     background: #111f34;
@@ -95,6 +112,10 @@ button {
 button:hover {
     background: #1765c3;
 }
+
+
+/* ================= PART 3: MAIN PAGE ================= */
+
 .page {
     padding: 35px 5%;
 }
@@ -103,64 +124,71 @@ button:hover {
     color: #91a8c5;
 }
 
-.rstatus-grid {
+
+/* ================= PART 3: KPI CARDS ================= */
+
+.kpi-grid {
     display: grid;
-    grid-template-columns: repeat(4,1fr);
+    grid-template-columns: repeat(4, 1fr);
     gap: 16px;
     margin-bottom: 30px;
 }
 
-.rstatus-card {
+.kpi-card, .panel {
     background: #14243a;
     border: 1px solid #2a4262;
     border-radius: 12px;
+}
+
+.kpi-card {
     padding: 22px;
     transition: 0.2s;
 }
-.rstatus-card:hover{
+
+.kpi-card:hover {
     border-color: #438cff;
     transform: translateY(-3px);
 }
 
-.rstatus-card span{
+.kpi-card span {
     color: #91a8c5;
     font-size: 10px;
     letter-spacing: 1px;
     font-weight: bold;
 }
 
-.rstatus-card h2{
+.kpi-card h2 {
     color: #54a5ff;
     font-size: 29px;
     margin: 14px 0 8px;
 }
 
-.rstatus-card p{
+.kpi-card p {
     color: #91a8c5;
     font-size: 12px;
 }
-.section-heading
-{
+
+
+/* ================= PART 4: SECTION HEADING ================= */
+
+.section-heading {
     display: flex;
     justify-content: space-between;
     align-items: center;
     margin-bottom: 20px;
 }
 
-.section-heading h2
-{
+.section-heading h2 {
     font-size: 26px;
     margin-bottom: 8px;
 }
 
-.section-heading p
-{
+.section-heading p {
     color: #91a8c5;
 }
 
-.live-tag
-{
-    color:#39d6a0;
+.live-tag {
+    color: #39d6a0;
     background: #12382f;
     padding: 9px 13px;
     border-radius: 20px;
@@ -168,21 +196,16 @@ button:hover {
     white-space: nowrap;
 }
 
-.panel
-{
+
+/* ================= PART 4: COMMON PANEL STYLING ================= */
+
+.panel {
     padding: 22px;
     margin-bottom: 20px;
     min-width: 0;
-    border: 1px solid #2a4262;
-    border-radius: 7px;
-    background-color: #324a63;
-     background: #14243a;
-    border: 1px solid #2a4262;
-    border-radius: 12px;
 }
 
-.panel-title
-{
+.panel-title {
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -190,20 +213,20 @@ button:hover {
     margin-bottom: 20px;
 }
 
-.panel-title h2, .panel h2
-{
+.panel-title h2, .panel h2 {
     font-size: 17px;
     margin-bottom: 7px;
 }
 
-.panel-title p
-{
+.panel-title p {
     color: #91a8c5;
     font-size: 12px;
 }
 
-#rover-search
-{
+
+/* ================= PART 4: SEARCH AND TABLE ================= */
+
+#rover-search, .metric-heading select {
     background: #0b1627;
     border: 1px solid #2a4262;
     color: white;
@@ -211,50 +234,132 @@ button:hover {
     border-radius: 7px;
 }
 
-.table-container
-{
+.table-container {
     width: 100%;
     overflow-x: auto;
 }
-table
-{
+
+table {
     width: 100%;
     min-width: 850px;
     border-collapse: collapse;
 }
 
-th,td 
-{
+th, td {
     padding: 14px 12px;
     border-bottom: 1px solid #2a4262;
     text-align: left;
     font-size: 12px;
 }
 
-th
-{
-    color:#91a8c5;
+th {
+    color: #91a8c5;
     font-size: 10px;
     letter-spacing: 1px;
 }
 
-td
-{
+td {
     color: #dce8f8;
 }
 
-tbody tr
-{
+tbody tr {
     cursor: pointer;
 }
 
-tbody tr:hover
-{
-    background: #1b304b
+tbody tr:hover {
+    background: #1b304b;
 }
 
-tbody tr.selected-row
-{
+tbody tr.selected-row {
     background: #254568;
     outline: 1px solid #438cff;
+}
+
+tbody td:nth-child(3) {
+    color: #39d6a0;
+    font-weight: bold;
+}
+
+.table-note, .metric-note {
+    color: #91a8c5;
+    font-size: 12px;
+    margin-top: 12px;
+}
+
+
+/* ================= ROVER MEDIA SECTION ================= */
+
+.rover-media {
+    margin-top: 25px;
+}
+
+.media-container {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+}
+
+.media-card {
+    width: 100%;
+    overflow: hidden;
+    background: #0b1627;
+    border: 1px solid #2a4262;
+    border-radius: 10px;
+}
+
+.media-card img,
+.media-card video {
+    display: block;
+    width: 100%;
+    height: 380px;
+    object-fit: contain;
+    background: #08111f;
+}
+
+
+/* ================= RESPONSIVE DESIGN ================= */
+
+@media (max-width: 1100px) {
+
+    .topbar {
+        flex-wrap: wrap;
+    }
+
+    .kpi-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+}
+
+@media (max-width: 768px) {
+
+    .media-container {
+        grid-template-columns: 1fr;
+    }
+
+    nav {
+        flex-wrap: wrap;
+    }
+
+    .header-right {
+        flex-wrap: wrap;
+    }
+
+    .section-heading {
+        flex-wrap: wrap;
+        gap: 12px;
+    }
+
+}
+
+@media (max-width: 480px) {
+
+    .kpi-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .page {
+        padding: 20px 4%;
+    }
+
 }
